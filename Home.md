@@ -1,5 +1,6 @@
-# General Programming
+# # General Programming
 **- Opisati standardnu arhitekturu racunara.**
+
 Pod arhitekturom računara podrazumevamo opštu konfigraciju njegovih
 osnovnih komponenti, njihovih bitnih karakteristika i uzajamnih veza.
  -Memorija
@@ -61,13 +62,14 @@ magistrala (šina, linija, kanal, bus).
 Kroz računar šalju se tri vrste signala podaci, adrese i upravljački (kontrolni) signali.
 
 ** Navesti tipove memorija koje su u upotrebi pri radu racunara.**
+
 Postoje dva tipa memorija:
 Operativna i spoljna
   Gore navedeno u prethodnom pitanju, RAM,ROM i KEŠ (operativne memorije):
 Keš može biti:  
    -interna  kada se nalazi u procesoru
    -eksterna  kada se nalazi neposredno uz procesor.
- -poljna:
+ -spoljna:
      Procesor, nema neposredan pristup ka spoljnoj memoriji. Zbog toga se program, dok se
 nalazi u spoljnoj memoriji, ne može izvršavati. Iz istih razloga se podaci, koji su u spoljnoj
 memoriji, ne mogu obradjivati. U tome je osnovna razlika spoljne od operativne memorije.
@@ -82,6 +84,7 @@ spoljnom memorijom je neuporedivo manja. Najčešće spoljne memorije su hard di
 optički diskovi i fleš memorija.
 
 ** Opisati ciklus izvrsavanja instrukcija u procesoru.**
+
 prvo komponenta Control unit u procesoru prima iz RAM-a instrukcije, koje razvrstava ka drugim komponentama.
 Salje podatke, tj te instrukcije ka 
 -ALU (aritmeticko logicka jedinica).ALU je odgovorna za sve matematicke operacije, oduzimanje, sabiranje i poredjenje npr.ALU ima dva inputa i jedan output koje je podeljen u 8 malih magistrala, i sve te magistrale vode ka registru.
@@ -93,6 +96,7 @@ Takodje postoji jos brod registara, temporery registar,memory adress,instruction
 
 
 **- Sta se desava kada se na kucistu racunara pritisne "power" dugme?**
+
 Ovako, kod modernih racunara,  sistem nije 100% ugasen,  i kada je iskljucen iz struje na maticnoj ploci se nalazi baterija koja odrzava vreme i datum.
 Dalje, ciklus počinje kada se uključi napajanje sistema,tj pritisne power  dugme.Tada se signal salje napajanju da upali sve komponente, ne samo ovaj „sleep“ sistem.
 tada kompijuter prolazi kroz nekoliko procesa,( boot proces).Taj boot proces je kontrolisan od strane BIOS-a,
@@ -104,18 +108,21 @@ U tom trenutku BIOS prestaje s radom, njegovu ulogu preuzima taj boot loader,a k
 onda operativni sistem preuzima svu kontrolu nad racunarom.
 
 **- Sta se desava kada se pritisne tipka na tastaturi?**
+
 Mikroprocesor tastature , u odredjenim ciklusima (oko 900ms) vrsi proveru da li je neki taster pritisnut,
 tako sto proverava u kojoj koloni i u kom redu matrice je uspostavljen elektricni kontakt.
 Uvek kada se taster pritisne ili otpusti, generise se kod koji definise taster i zove se kod skeniranja.Kod skeniranja je skup binarnih brojeva koji se poredi  sa mapom karaktera u RAMmemoriji.Tek nakon ove provere kod skeniranja dobija svoje znacenje,tj konkretni karakter.
 
+
 ** Sta je to `virtuelna memorija`?**
+
 Virtualna memorija je rezervisan deo na hard disku gde se kopiraju podaci iz fizičke memorije (RAM). 
 To se radi sa ciljem oslobađanja prostora u RAM memoriji koja nikad ne sme biti popunjena do kraja jer bi se tada računar jednostavno zamrznuo tj zabagovao.
  Znači kad pokrenete neki program on se nalazi u RAM memoriji  i tamo obavlja sve potrebne radnje, ali kada pokrenete još jedan program, a da pre toga niste izašli iz onog prethodnog, ovaj prvi se automatski kopira u virtualnu memoriju tako da bi oslobodio prostor za novi program koji ste pokrenuli.
 Ili najčešće korišćeni fajlovi ( ili adrese, kako ih vidi procesor) idu u virtuelnu memoriju (u hard disk) da bi se deo RAM-a oslobodio.
 
-
 **- Opisati razliku izmedju **process**-a i **thread**-a.**
+
 -Proces je pokrenut program ili , instanca pokrenutog programa (preciznije).
 Dakle kada pokrenemo neku aplikaciju (program) , stvara se proces.Proces mora da ima minimum jedan tred.
 Taj proces ima sve informacije o tom programu,stanje,deo memorije, PID (proces ID)
@@ -130,6 +137,7 @@ proces moze da se sastoji od jednog ili vise tredova (niti).To je multitreding.
 
 
 **- Koja je razlika izmedju **multiprocessing**-a i **multithreading**-a?**
+
 -Multithreading je kada jedan proces ima vise tredova ili niti, koji se izvrsavaju istovremeno.
 Radi se da bi smo ubrzali izvrsavanje neke aplikacije.
 PRIMER: otvorimo dokument u wordu: 
@@ -141,6 +149,7 @@ To je ono kada pise dualCore,quadCore itd...
 Svi procesori dele resurse i mogu da rade paralelno da ubrzaju izvrsavanje aplikacije.
 
 **- Sta je to **spooling**?**
+
 Postoje razlike u brzini u racunarskim komponentama, recimo da je hard disk sporiji od procesera ali brzi od stampaca.
 Sto znaci da procesor posalje neke informacije hard disku, a ovaj ne moze da ih iz izvrsi jer izvrsva prethodne npr.
 E onda nastaje spooling.To je proces kada se podatci posalju negde u memoriju i tu se drze sve dok ih hard disk ne zatrazi.Za to vreme procesor radi neke druge stvari.
@@ -148,6 +157,7 @@ Dakle spooling je tehnologija kada su podatci  „zadrzani“ od samog izvrsavan
 Najcesce se koristi kod stampaca ovaj sistem
 
 **- Opisati razliku izmedju **TCP/IP** i **UDP** protokola.**
+
 Transmission Control Protocol  i Internet Protocol  ,koriste racunari da komuniciraju izmedju sebe putem interneta i lokalno kada su u lokalnoj mrezi.Ovaj prvi protokol dozvoljava aplikacijama da prime/posalju informacije i podatke preko interneta, ili lokalno preko mreze.
 E sad: Joca je pricao o onom „handshake-u“, tj rukovanju.Preko TCP/IP 
 -racunar A posalje racunaru B: SYN signal
@@ -163,6 +173,7 @@ Ovde nema tog rukovanja , nego kompijuter A salje podatke, ali ne trazi da B vra
 A samim tim, sto nema tih provera, UDP  je brzi od ovog prvog.
 
 ** Koja je razlika izmedju **IP4** i **IP6** protokola?**
+
 IPv4 ima 32 bita tj. 2^32 IP adresa. To je ukupno 4.29 milijardi adresa
 svih 4.29 milijardi adresa već je dodijeljeno raznim institucijama
 IPv6 koristi 128-bitne Internet adrese
@@ -174,6 +185,7 @@ Tako da je uveden heksadecimalni zapis , pa  jedna klasicna ip6 adresa izgleda
 P.S. Jos uvek se nije u potpunosti preslo na IP6 sistem, taj proces traje od 1999 god.
 
 **- Sta je to **DNS**?**
+
 Domain name servers je, u osnovi, sistem koji pretvara imena računara (hostnames) u IP adrese.
 Informacije o domenu su uskladištene na DNS serverima na Internetu.
 Sto znaci da ako ukucamo ime web sajta, DNS pronadje to sto smo ukucali i pronadje odgovarajucu IP adresu tog racunara i na taj nacin mi pristupamo web sajtu koji je hostovan na nekom od servera.
@@ -181,6 +193,7 @@ To se radi da ne bu kucali brojeve (ip adrese) , vec je mnogo lakse kucati reci.
 
 
 **- Sta se desava kada se u _Web browser_-u u _address bar_ unese https://www.google.rs/search?q=example i pritisne `ENTER`?**
+
 Potpuno isto kao da smo u samom adres baru gugla ukucali samo „example.“.
 To se verovatno desava zbog  :   ?Q posle searcha-a, ali moram da pogledam detaljnije...
 
