@@ -197,7 +197,7 @@ To se radi da ne bu kucali brojeve (ip adrese) , vec je mnogo lakse kucati reci.
 Potpuno isto kao da smo u samom adres baru gugla ukucali samo „example.“.
 To se verovatno desava zbog  :   ?Q posle searcha-a, ali moram da pogledam detaljnije...
 
-# - Sta je to **ephemeral port**?
+** Sta je to **ephemeral port**?**
 
 - Sta je to **HTTPS**?
 - Sta je to "kriptografija"?
@@ -213,7 +213,7 @@ To se verovatno desava zbog  :   ?Q posle searcha-a, ali moram da pogledam detal
 
 
 ---------------------------------------------------------------------------------------------
-# - abstract class vs interface
+**abstract class vs interface**
 abstraktna klasa ima za svrhu da bude nasledjena,dakle ona mora da bude roditelj. Jedna od vaznih osobina abstrakten klase je da ne moze da se instancira objekat abstraktne klase. Ona mora da ima bar jedan virtuelni metod
 (u JavaScript-u nemamo nacin da definisemo virtuelni metod pa samim tim ni abstraktnu klasu)
 - jedna od vaznih osobina abstrakten klase je da ne moze da se instancira objekat abstraktne klase
@@ -236,10 +236,10 @@ Ako ga nasledimo, tj extendujemo, moramo da pozovemo sve metode iz njega.
 U OVO  POSLEDNJE NISAM BAS SIGURAN,MORAO BIH DA PITAM JOCU
 
 
-# - virtual method
+**virtual method**
 virtuelni metod neke klase je metod koji nije implementiran, vec je samo deklarisan, takle nema telo.
 
-- static method vs instance method
+**- static method vs instance method**
 instance metod je metod koji zahteva da napravimo objekat koji je intanca neke klase.Preko tog objekta pozivamo instace metod.
 primer: 
 Var arrayInstace = new Array();
@@ -252,7 +252,7 @@ Array.isArrray(„nesto“); -staticni metod smo pozvali
 
 
 
-# - method overload vs override
+** method overload vs override**
 Metod  overload se vezuje za OOP programiranje.
 To je koncept kada unutar iste klase imamo vise metoda s istim imenom, ali sa razlicitim parametrima.(razlicit broj parametara ili razlicit tip parametra).
 Koristimo ga da ne bi izmisljani nova imena metoda, nego vise metoda s istim imenom, a po parametrima odlucujemo koji cemo metod da pozovemo.
@@ -260,7 +260,7 @@ Overriding  je kada imamo roditelj klasu i u njoj neki metod, zatim roditelj kla
 U tom slucaju je mozemo da biramo koji metod cemo da pozovemo , da li iz roditelj ili dete klase.
 To radimo tako sto pravimo instancu objekta s reci new.
 
-# - design patterns (singleton, factory, decorator)
+**design patterns (singleton, factory, decorator)**
 30. Design Patterns (Singleton, Factory, Decorator)
 Design Patterni predstavljaju rešenja za određene probleme koji se često javljaju prilikom razvoja softvera. Oni ne predstavljaju gotova rešenja, već daju niz koraka i uputstava kako da se do rešenja dođe. Design paterni se mogu shvatiti kao iskustvom dokazana najbolja praksa za realizovanja rešenja određenog softverskog probelma.
 Neki od design patterna su sledeći:
@@ -271,7 +271,7 @@ Kad se koristi singleton? State objekti su često singleton. $ iz JQuery-ja je m
 -MVC-Model View Controller-Design pattern koji koristi Loose coupling princip- To je pattern koji deli aplikaciju u tri međusobno povezana dela. Model predstavlja deo koji poseduje neke podatke i logiku po kojoj se ti podaci menjaju. View predstavlja vizualizaciju podataka koje model ima. Model i View su povezani samo preko Controllera i nikako drugačije i on definiše način nak koji su Model i View povezani. Ovaj pattern omogućava da se proizvodi univerzalniji kod koji je moguće ponovo upotrebiti kao i da se omogući nezavisan paralelan razvoj model i view dela.
 
 
-# - Sta je to `unit testing`?
+** Sta je to `unit testing`?**
 Unit testing je proces testiranja kada nasu aplikaciju razbijemo na delove, zatim svaki deo odvojeno testiramo. 
 Poenta je da napisemo testove koji se izvrsavaju kada bilo sta od koda promenimo.Na taj nacin lakse pronadjemo bug.
 
