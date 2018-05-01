@@ -197,3 +197,88 @@ To se radi da ne bu kucali brojeve (ip adrese) , vec je mnogo lakse kucati reci.
 Potpuno isto kao da smo u samom adres baru gugla ukucali samo „example.“.
 To se verovatno desava zbog  :   ?Q posle searcha-a, ali moram da pogledam detaljnije...
 
+# - Sta je to **ephemeral port**?
+
+- Sta je to **HTTPS**?
+- Sta je to "kriptografija"?
+- Navesti osnovne elemente web security-ja.
+- Koji su glavni problemi _networking_-a?
+- Sta je to **Garbage Collector**?
+- Koja je razlika izmedju "Pass by Value" i "Pass by Reference"?
+- Koja je razlika izmedju interpretera i kompajlera?
+- SOLID
+- DRY
+- KISS
+- programske paradigme (procedularno programiranje, objektno orjentisano programiranje, funkcionalno programiranje, deklerativno programiranje)
+
+
+---------------------------------------------------------------------------------------------
+# - abstract class vs interface
+abstraktna klasa ima za svrhu da bude nasledjena,dakle ona mora da bude roditelj. Jedna od vaznih osobina abstrakten klase je da ne moze da se instancira objekat abstraktne klase. Ona mora da ima bar jedan virtuelni metod
+(u JavaScript-u nemamo nacin da definisemo virtuelni metod pa samim tim ni abstraktnu klasu)
+- jedna od vaznih osobina abstrakten klase je da ne moze da se instancira objekat abstraktne klase
+- objekat instanciramo (kreiramo) pomocu kljucne reci `new`: `obj = new SomeClass()`
+- dakle, ukoliko je klasa abstraktna ne mozemo da uradimo sledece: `obj = new SomeAbstractClass()` (mozemo da napisemo ali ce se prilikom izvrsavanja dogoditi neki Exception, interpreter ce prekinuti izvrsavanje i prijaviti gresku)
+------------------------------------------------------------------------
+class AC {
+	doSomething(){
+		throw 'Not imlemented!'
+	}
+}
+-----------------------------------------------------------------------------
+- prethodnim "trikom" smo prakticno definisali  abstraktnu klasu
+
+- u JavaScript-u nemamo kljucnu rec `interface`
+- interfejs ima sve metode samo deklarisane,dakle ni jedan metod ne moze da ima telo.
+-ne moze da sadrzi konstruktor
+Ne moze dase napravi objekat, instanca interfejsa
+Ako ga nasledimo, tj extendujemo, moramo da pozovemo sve metode iz njega.
+U OVO  POSLEDNJE NISAM BAS SIGURAN,MORAO BIH DA PITAM JOCU
+
+
+# - virtual method
+virtuelni metod neke klase je metod koji nije implementiran, vec je samo deklarisan, takle nema telo.
+
+- static method vs instance method
+instance metod je metod koji zahteva da napravimo objekat koji je intanca neke klase.Preko tog objekta pozivamo instace metod.
+primer: 
+Var arrayInstace = new Array();
+(napravili smo objekat , arrayInstace, koje je instanca klase Array)
+arrayInstace.isArray(„nesto“); instance metod smo pozvali.
+
+Static metod pozivamo direktno , dakle ne moramo da pravimo objekat klase, nego Klasa.staticMetod();
+Array.isArrray(„nesto“); -staticni metod smo pozvali
+
+
+
+
+# - method overload vs override
+Metod  overload se vezuje za OOP programiranje.
+To je koncept kada unutar iste klase imamo vise metoda s istim imenom, ali sa razlicitim parametrima.(razlicit broj parametara ili razlicit tip parametra).
+Koristimo ga da ne bi izmisljani nova imena metoda, nego vise metoda s istim imenom, a po parametrima odlucujemo koji cemo metod da pozovemo.
+Overriding  je kada imamo roditelj klasu i u njoj neki metod, zatim roditelj klasa se nasledi na dete klasu, tj dete klasa extenduje roditelj klasu, a mi u dete klasi imamo isti metod (mora da bude isto ime, isti parametri i isti return type).
+U tom slucaju je mozemo da biramo koji metod cemo da pozovemo , da li iz roditelj ili dete klase.
+To radimo tako sto pravimo instancu objekta s reci new.
+
+# - design patterns (singleton, factory, decorator)
+30. Design Patterns (Singleton, Factory, Decorator)
+Design Patterni predstavljaju rešenja za određene probleme koji se često javljaju prilikom razvoja softvera. Oni ne predstavljaju gotova rešenja, već daju niz koraka i uputstava kako da se do rešenja dođe. Design paterni se mogu shvatiti kao iskustvom dokazana najbolja praksa za realizovanja rešenja određenog softverskog probelma.
+Neki od design patterna su sledeći:
+-Singleton-Design pattern koji se koristi kada je potrebno da se instancira samo jedan objekat neke klase i da se obezbedi pristup tom objektu. Iako deluje prilicno jednostavno, singleton design pattern mora da obezbedi dosta stvari:kako da se obezbedi da klasa ima samo jednu instancu, kako da se toj jednoj instanci lako pristupi, kako da klasa kontroliše, tj spreči dalje instanciranje.
+Kad se koristi singleton? State objekti su često singleton. $ iz JQuery-ja je možda singleton, Document iz Document Object modela. Sve Manager klase-npr DataBase manager: ukoliko nam je potrebna neka klasa koja komunicira sa bazom, želimo samo jednom da je instanciramo, jer nam je potrebno da samo kroz jedan portal pristupamo bazi.
+-Decorator-Design pattern koji omogućava da se jednoj instanci neke klase doda neko ponašanje, ali tako da se ne promeni sama klasa i njene druge instance. U nekim slučajevima dekorator se može shvatiti kao zamena za pravljenje podklase klase. Dekorator se još zove i wrapper. Dekorator može biti withrouter() funkcija koju smo koristili u react-u, ona je omogućavala nekoj komponenti koja nije obuhvaćena <Router> tagovima da takođe ima pristup rutama.
+-Factory Pattern-pattern za implementaciju metode koja rešava problem instanciranja objekta ali tako da ne mora unapred da zna o kojoj se klasi radi. Ovaj pattern omogućava da se definiše metod koji instancira objekte klase, ali da tek podklasa overriduje taj metod gde će definisati koja se klasa zapravo instancira.
+-MVC-Model View Controller-Design pattern koji koristi Loose coupling princip- To je pattern koji deli aplikaciju u tri međusobno povezana dela. Model predstavlja deo koji poseduje neke podatke i logiku po kojoj se ti podaci menjaju. View predstavlja vizualizaciju podataka koje model ima. Model i View su povezani samo preko Controllera i nikako drugačije i on definiše način nak koji su Model i View povezani. Ovaj pattern omogućava da se proizvodi univerzalniji kod koji je moguće ponovo upotrebiti kao i da se omogući nezavisan paralelan razvoj model i view dela.
+
+
+# - Sta je to `unit testing`?
+Unit testing je proces testiranja kada nasu aplikaciju razbijemo na delove, zatim svaki deo odvojeno testiramo. 
+Poenta je da napisemo testove koji se izvrsavaju kada bilo sta od koda promenimo.Na taj nacin lakse pronadjemo bug.
+
+# - Sta je to Continuous Integration / Continuous Delivery? Kako se `unit testing` uklapa u CI/CD?
+Sta je to Continuous Integration / Continuous Delivery? Kako se `unit testing` uklapa u CI/CD?
+Continuous Integration predstavlja moderan princip rada prilikom razvijanja softvera. Sastoji se od toga da se zadaci podele unutar tima na najmanje moguće celine. Od svakog člana tima se očekuje da u određenom roku svoj zadatak ispuni i da ga odmah integriše u globalni projekat. Ovakav način rada je ispraćen alatima i servisima koji omogućavaju što lakšu integraciju:
+-scm-source controle manager (npr git) omugućava da članovi unutar tima rade na istom projektu, svako na svom delu projekta, brzo i lako svoj deo rada spajaju sa globalnim projektom. Kod gita ovo znači razvijanje dela koda na spostvenoj grani i merge-ovanje sa glavnom granom.
+-unit testing: automatski testovi koji se prave za pojedinačne parčiće koda koji omogućavaju da se automatski testira da li kod u svakom trenutku ima svu zahtevanu funkcionalnost.
+Continuous Delivery je dodatak Continuous Integration principu. On podrazumeva mogućnost da u svakom trenutku kada su pojedinačni delovi koda integrisani, postoji globalni kod koji je validan za produkciju. Pored svih testova koji se prolaze prilokom integracije delova koda, potrebno je da sve dodatne radnje koje su potrebne da bi se dobio kod za produkciju, takođe budu automatizovane. Za naš nivo znanja ovo se može shvatiti da buildovanje (bundleovanje) projekta se u svakom trenutku može izvršiti pokretanjem jedne komande.
+
