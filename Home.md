@@ -186,7 +186,7 @@ P.S. Jos uvek se nije u potpunosti preslo na IP6 sistem, taj proces traje od 199
 
 **- Sta je to DNS?**
 
-Domain name servers je, u osnovi, sistem koji pretvara imena računara (hostnames) u IP adrese.
+Domain name Sistem je, u osnovi, sistem koji pretvara imena računara (hostnames) u IP adrese.
 Informacije o domenu su uskladištene na DNS serverima na Internetu.
 Sto znaci da ako ukucamo ime web sajta, DNS pronadje to sto smo ukucali i pronadje odgovarajucu IP adresu tog racunara i na taj nacin mi pristupamo web sajtu koji je hostovan na nekom od servera.
 To se radi da ne bu kucali brojeve (ip adrese) , vec je mnogo lakse kucati reci...
